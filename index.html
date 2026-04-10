@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CulData · 简约文化数据实验室</title>
+    <!-- 极简高级字体: Inter + 少量优雅衬线用于标题 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- RESET & 极简高级基调 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 纯粹留白 + 克制暖灰 */
+        :root {
+            --pure-white: #ffffff;
+            --off-white: #F9F9F9;
+            --charcoal: #111111;
+            --soft-charcoal: #2B2B2B;
+            --stone: #E8E5E0;
+            --accent: #C17B4C;       /* 暖色点缀，极低饱和度 */
+            --accent-light: #F3E9E2;
+            --border-light: #EFEFEF;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 20px 35px -10px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* 导航 - 极致干净 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 18px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-icon {
+            font-size: 26px;
+            color: var(--charcoal);
+            font-weight: 400;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            font-size: 1.7rem;
+            color: #111;
+        }
+        .logo-text span {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2F2F2F;
+            transition: color 0.2s;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #1A1A1A;
+        }
+
+        .btn-primary {
+            background: var(--charcoal);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #D4D4D4;
+            color: #1A1A1A;
+            padding: 7px 22px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Hero - 极致留白 + 克制排版 */
+        .hero {
+            padding: 110px 0 100px;
+            background: var(--pure-white);
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #A5A5A5;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.6rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 28px;
+            letter-spacing: -0.02em;
+            color: #111;
+        }
+
+        .hero-accent {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            color: #5A5A5A;
+            max-width: 90%;
+            margin-bottom: 36px;
+            line-height: 1.5;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 4px;
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            color: #7A7A7A;
+            margin: 0;
+        }
+
+        .hero-visual {
+            flex: 0.9;
+            background: var(--off-white);
+            border-radius: 32px;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+        }
+
+        /* 通用 section */
+        section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: -0.01em;
+        }
+
+        .section-sub {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 64px auto;
+            color: #6B6B6B;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* 卡片极简线条 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--pure-white);
+            border-radius: 24px;
+            padding: 36px 28px;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-card:hover {
+            border-color: #E0D6CE;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #5E5E5E;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        .link-arrow {
+            margin-top: 24px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--charcoal);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .link-arrow:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* 案例区域 - 极简卡片 */
+        .case-studies {
+            background-color: var(--off-white);
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .case-item {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.2s;
+            border: 1px solid #F0F0F0;
+        }
+
+        .case-img {
+            height: 180px;
+            background: #F3F0EC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #9B8F83;
+        }
+
+        .case-content {
+            padding: 24px;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        /* 团队卡片 干净 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 32px;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 24px 12px;
+            background: var(--pure-white);
+            border-radius: 32px;
+            border: 1px solid var(--border-light);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: #F4F1ED;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #B9AFA3;
+        }
+
+        .team-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* 联系表单 - 极简 */
+        .contact-form {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--pure-white);
+            padding: 48px;
+            border-radius: 32px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #E2E2E2;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(193,123,76,0.05);
+        }
+
+        footer {
+            background: #FAFAFA;
+            border-top: 1px solid var(--border-light);
+            padding: 48px 0 36px;
+            color: #5C5C5C;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        /* 页面切换 */
+        .page {
+            display: none;
+        }
+        .page.active-page {
+            display: block;
+        }
+
+        /* 响应式 */
+        @media (max-width: 880px) {
+            .container {
+                padding: 0 28px;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: white;
+                padding: 28px;
+                border-radius: 28px;
+                margin-top: 20px;
+                border: 1px solid #EFEFEF;
+                gap: 1rem;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+            .hero-stats {
+                gap: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <i class="fas fa-bezier-curve logo-icon"></i>
+            <div class="logo-text">Cul<span>Data</span></div>
+        </div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" data-page="home" class="nav-link active">首页</a></li>
+            <li><a href="#" data-page="services" class="nav-link">服务</a></li>
+            <li><a href="#" data-page="cases" class="nav-link">案例</a></li>
+            <li><a href="#" data-page="team" class="nav-link">团队</a></li>
+            <li><a href="#" data-page="contact" class="nav-link">联系</a></li>
+        </ul>
+        <a href="#" class="btn-primary" id="navCtaBtn">咨询方案 →</a>
+    </div>
+</div>
+
+<!-- 首页 -->
+<div id="homePage" class="page active-page">
+    <div class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">数据 × 文化 实验室</div>
+                <h1>以数据为笔，<br><span class="hero-accent">重述东方故事</span></h1>
+                <p>CulData 为文旅、非遗与文创品牌提供数据解码与内容激活方案。从文化图谱到年轻化传播，构建完整的数字资产转化闭环。</p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#" class="btn-primary" data-page-link="contact">启动合作</a>
+                    <a href="#" class="btn-outline" data-page-link="services">探索服务</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>30+</h3><p>文化基因库</p></div>
+                    <div class="stat-item"><h3>100%</h3><p>定制交付</p></div>
+                    <div class="stat-item"><h3>7x24h</h3><p>数据智库</p></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <i class="fas fa-chart-network" style="font-size: 56px; color: #C17B4C; opacity: 0.7;"></i>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+            <div class="section-title">文化数据服务闭环</div>
+            <div class="section-sub">全链路 · 从数据资产到商业价值</div>
+            <div class="cards-grid">
+                <div class="service-card"><i class="fas fa-database card-icon"></i><h3>数据解码</h3><p>文物/诗词/非遗数字化梳理，知识图谱与关键词库构建，形成可复用的文化资产。</p><a href="#" class="link-arrow" data-page-link="services">了解方法 →</a></div>
+                <div class="service-card"><i class="fas fa-chart-line card-icon"></i><h3>内容激活</h3><p>推荐算法+年轻化叙事，定制短视频/H5/数据可视化，引爆传播与转化。</p><a href="#" class="link-arrow" data-page-link="services">查看案例 →</a></div>
+                <div class="service-card"><i class="fas fa-crown card-icon"></i><h3>工具与咨询</h3><p>文化元素API授权，文旅数据咨询与全案策划，助力品牌数字增长。</p><a href="#" class="link-arrow" data-page-link="services">探索工具 →</a></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="case-studies">
+        <div class="container">
+            <div class="section-title">标杆实践</div>
+            <div class="section-sub">真实案例 · 数字活化成效</div>
+            <div class="case-grid">
+                <div class="case-item"><div class="case-img"><i class="fas fa-landmark"></i></div><div class="case-content"><span class="tag">文旅数据中台</span><h3>长安·文化图谱</h3><p>盛唐元素知识图谱+游客偏好分析，景区体验升级，互动率提升38% 。</p><a href="#" class="link-arrow" data-page-link="cases">阅览详情 →</a></div></div>
+                <div class="case-item"><div class="case-img"><i class="fas fa-feather-alt"></i></div><div class="case-content"><span class="tag">非遗活化</span><h3>苏绣纹样库</h3><p>200+经典纹样数字化，授权文创开发，衍生品销售额增长210% 。</p><a href="#" class="link-arrow" data-page-link="cases">阅览详情 →</a></div></div>
+                <div class="case-item"><div class="case-img"><i class="fas fa-waveform"></i></div><div class="case-content"><span class="tag">AI内容引擎</span><h3>诗词中国 · 推荐H5</h3><p>算法生成互动诗词短视频，全网曝光280w+，文旅局年度数字化标杆。</p><a href="#" class="link-arrow" data-page-link="cases">阅览详情 →</a></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 服务页 -->
+<div id="servicesPage" class="page">
+    <div class="container" style="padding: 100px 0 80px;">
+        <div class="section-title">精准服务矩阵</div>
+        <div class="section-sub">定制化方案 · 适配不同发展阶段</div>
+        <div class="cards-grid">
+            <div class="service-card"><i class="fas fa-chart-simple card-icon"></i><h3>数据咨询</h3><p>文化数据采集、用户画像、市场分析报告，助力科学决策。</p><div class="tag" style="background: none; padding-left:0;">起步 ¥1.8w</div></div>
+            <div class="service-card"><i class="fas fa-mobile-alt card-icon"></i><h3>数字产品开发</h3><p>短视频/H5/可视化大屏，全流程创意+技术落地。</p><div class="tag" style="background: none; padding-left:0;">项目定制报价</div></div>
+            <div class="service-card"><i class="fas fa-key card-icon"></i><h3>工具授权</h3><p>文化图谱API、关键词库轻量授权，按年订阅。</p><div class="tag" style="background: none; padding-left:0;">¥0.8w/年起</div></div>
+            <div class="service-card"><i class="fas fa-handshake card-icon"></i><h3>合作分成</h3><p>联合开发数字文旅/文创产品，收益阶梯分成，深度共赢。</p><div class="tag" style="background: none; padding-left:0;">灵活模式</div></div>
+        </div>
+        <div style="margin-top: 80px; text-align: center; border-top: 1px solid var(--border-light); padding-top: 56px;">
+            <h3 style="font-weight: 500;">获取免费数据诊断</h3>
+            <p style="color: #6F6F6F; margin: 12px 0 24px;">为您提供初步文化数字化评估报告</p>
+            <a href="#" class="btn-primary" data-page-link="contact">预约专家 →</a>
+        </div>
+    </div>
+</div>
+
+<!-- 案例页 -->
+<div id="casesPage" class="page">
+    <div class="container" style="padding: 100px 0 80px;">
+        <div class="section-title">精选案例</div>
+        <div class="section-sub">文化数据驱动的真实商业价值</div>
+        <div class="case-grid">
+            <div class="case-item"><div class="case-img"><i class="fas fa-chess-board"></i></div><div class="case-content"><span class="tag">龙门石窟</span><h3>数字活化项目</h3><p>3D数据建模+文化偏好分析，文创衍生收入增长67% 。</p></div></div>
+            <div class="case-item"><div class="case-img"><i class="fas fa-palette"></i></div><div class="case-content"><span class="tag">字愈 · 国潮IP</span><h3>汉字数据库联名</h3><p>基于文化元素库开发文创产品，全网曝光超500w+ 。</p></div></div>
+            <div class="case-item"><div class="case-img"><i class="fas fa-drumstick-bite"></i></div><div class="case-content"><span class="tag">贵州非遗声音库</span><h3>侗族大歌数字馆</h3><p>音频数据采集+知识图谱，沉浸式非遗展馆落地。</p></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- 团队页 极简干净 -->
+<div id="teamPage" class="page">
+    <div class="container" style="padding: 100px 0 80px;">
+        <div class="section-title">协作基因</div>
+        <div class="section-sub">数据科学 x 文化洞察 复合团队</div>
+        <div class="team-grid">
+            <div class="team-card"><div class="avatar"><i class="fas fa-brain"></i></div><h3>曹艺凡</h3><p>战略规划</p><small>数据挖掘</small></div>
+            <div class="team-card"><div class="avatar"><i class="fas fa-chart-line"></i></div><h3>李燕</h3><p>文化调研</p><small>资源挖掘</small></div>
+            <div class="team-card"><div class="avatar"><i class="fas fa-bullhorn"></i></div><h3>吴星月</h3><p>商业运营</p><small>项目落地</small></div>
+            <div class="team-card"><div class="avatar"><i class="fas fa-handshake"></i></div><h3>张石琰</h3><p>商务方案</p><small>客户对接</small></div>
+            <div class="team-card"><div class="avatar"><i class="fas fa-code"></i></div><h3>张博伟</h3><p>技术架构</p><small>NLP/图谱</small></div>
+            <div class="team-card"><div class="avatar"><i class="fas fa-chalkboard-user"></i></div><h3>李晗</h3><p>品牌传播</p><small>路演/市场</small></div>
+        </div>
+        <div style="text-align: center; margin-top: 72px; opacity: 0.7;"><i class="fas fa-quote-right" style="color: var(--accent);"></i><p style="margin-top: 12px; font-style: italic;">“用结构化的数据，延续非结构化的文明”</p></div>
+    </div>
+</div>
+
+<!-- 联系页 -->
+<div id="contactPage" class="page">
+    <div class="container" style="padding: 100px 0 80px;">
+        <div class="section-title">开启文化数据之旅</div>
+        <div class="section-sub">让我们为您的品牌注入数据动能</div>
+        <div class="contact-form">
+            <form id="contactFormSimple">
+                <div class="form-group"><input type="text" placeholder="姓名 / 机构" required></div>
+                <div class="form-group"><input type="email" placeholder="电子邮箱" required></div>
+                <div class="form-group"><input type="tel" placeholder="联系电话"></div>
+                <div class="form-group"><textarea rows="4" placeholder="请简述您的文化数字化需求..."></textarea></div>
+                <button type="submit" class="btn-primary" style="width:100%;">提交需求 →</button>
+                <p style="font-size:0.75rem; margin-top: 20px; text-align: center; color:#9A9A9A;">24h内资深顾问将联系您</p>
+            </form>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 48px; margin-top: 60px; flex-wrap: wrap; font-size: 0.9rem;">
+            <div><i class="far fa-envelope" style="color: var(--accent);"></i> culdata@xaiu.edu.cn</div>
+            <div><i class="fas fa-phone-alt"></i> +86 (029) 8829 7766</div>
+            <div><i class="fab fa-weixin"></i> CulData 官方助手</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container footer-grid">
+        <div><h3 style="font-family: 'Playfair Display';">CulData</h3><p>数据赋能文化 · 中小文旅的数字化伙伴</p><p style="margin-top: 14px;">© 2026 CulData 创新项目</p></div>
+        <div><h4 style="font-weight: 500;">服务</h4><p>数据咨询</p><p>内容开发</p><p>工具授权</p></div>
+        <div><h4 style="font-weight: 500;">法律</h4><p>隐私条款</p><p>合作政策</p></div>
+    </div>
+</footer>
+
+<script>
+    const pageMapping = { home:'homePage', services:'servicesPage', cases:'casesPage', team:'teamPage', contact:'contactPage' };
+    function activatePage(pageId) {
+        Object.values(pageMapping).forEach(pid => {
+            const el = document.getElementById(pid);
+            if(el) el.classList.remove('active-page');
+        });
+        const targetPage = document.getElementById(pageId);
+        if(targetPage) targetPage.classList.add('active-page');
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+            const linkVal = link.getAttribute('data-page');
+            if(pageMapping[linkVal] === pageId) link.classList.add('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function navigateTo(pageKey) {
+        if(pageMapping[pageKey]) activatePage(pageMapping[pageKey]);
+    }
+    document.querySelectorAll('.nav-link, [data-page-link]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = el.getAttribute('data-page') || el.getAttribute('data-page-link');
+            if(page && pageMapping[page]) navigateTo(page);
+        });
+    });
+    document.getElementById('navCtaBtn')?.addEventListener('click', (e) => { e.preventDefault(); navigateTo('contact'); });
+    const menuBtn = document.getElementById('menuToggle');
+    if(menuBtn) menuBtn.addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('show'); });
+    const contactForm = document.getElementById('contactFormSimple');
+    if(contactForm) contactForm.addEventListener('submit', (e) => { e.preventDefault(); alert('✓ 已收到需求，CulData文化顾问将尽快与您沟通。'); e.target.reset(); });
+    activatePage('homePage');
+</script>
+</body>
+</html>
